@@ -1,12 +1,18 @@
 import Link from "next/link";
 
 import { getSports, getLiveMatches, getOddsForMatch } from "@/lib/data";
+import { getPromotions } from "@/lib/data/promotions";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { OddsButton } from "@/components/odds/odds-button";
+import { BannerCarousel } from "@/components/promotions/banner-carousel";
 
 export default async function Home() {
-  const [sports, liveMatches] = await Promise.all([getSports(), getLiveMatches()]);
+  const [sports, liveMatches, promotions] = await Promise.all([
+    getSports(),
+    getLiveMatches(),
+    getPromotions(),
+  ]);
   const liveMatchOdds = await Promise.all(
     liveMatches.map(async (match) => ({
       match,
@@ -16,6 +22,12 @@ export default async function Home() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
+      {promotions.length > 0 && (
+        <section className="mb-8">
+          <BannerCarousel promotions={promotions} />
+        </section>
+      )}
+
       <div className="mb-6 flex items-center gap-2">
         <h1 className="text-2xl font-bold tracking-tight">홈</h1>
         <Badge variant="secondary">{liveMatches.length}경기 진행중</Badge>
