@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { Wallet } from "lucide-react";
 
-import { getSports, getCurrentUser } from "@/lib/data";
+import { getSports } from "@/lib/data";
 import { NavTabs } from "@/components/layout/nav-tabs";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { Badge } from "@/components/ui/badge";
+import { HeaderAuth } from "@/components/layout/header-auth";
 
 export async function Header() {
-  const [sports, user] = await Promise.all([getSports(), getCurrentUser()]);
+  const sports = await getSports();
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80">
@@ -24,12 +23,7 @@ export async function Header() {
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link href="/mypage">
-            <Badge variant="secondary" className="gap-1.5 py-1.5">
-              <Wallet className="size-3.5" />
-              {user.balance.toLocaleString()}원
-            </Badge>
-          </Link>
+          <HeaderAuth />
           <ThemeToggle />
         </div>
       </div>
