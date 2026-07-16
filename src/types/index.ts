@@ -95,3 +95,12 @@ export interface Transaction {
   balanceAfter: number;
   createdAt: string;
 }
+
+export interface Promotion {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl?: string;
+  startDate: string;
+  endDate: string;
+}
