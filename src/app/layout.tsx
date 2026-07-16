@@ -5,6 +5,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { BetSlip } from "@/components/betslip/bet-slip";
+import { BetslipProvider } from "@/store/betslip";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -34,9 +36,16 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <BetslipProvider>
+            <Header />
+            <div className="flex flex-1">
+              <div className="flex min-w-0 flex-1 flex-col">
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+              <BetSlip />
+            </div>
+          </BetslipProvider>
         </ThemeProvider>
       </body>
     </html>
