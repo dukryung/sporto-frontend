@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -13,6 +13,10 @@ const TABS = [
   { href: "/mypage/transactions", label: "거래 내역" },
 ];
 
+function subscribeNever() {
+  return () => {};
+}
+
 export default function MypageLayout({ children }: { children: React.ReactNode }) {
   const { isLoggedIn } = useMockSession();
   const router = useRouter();
@@ -23,11 +27,11 @@ export default function MypageLayout({ children }: { children: React.ReactNode }
   // isLoggedIn=false로 렌더된다. useSyncExternalStore가 실제 클라이언트
   // 값으로 재동기화되기 전에 리다이렉트가 발동하지 않도록, 마운트 이후
   // 한 틱 뒤로 판단을 미룬다.
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
+  const hasMounted = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (hasMounted && !isLoggedIn) {
