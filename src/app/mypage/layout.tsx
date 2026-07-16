@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -18,13 +18,24 @@ export default function MypageLayout({ children }: { children: React.ReactNode }
   const router = useRouter();
   const pathname = usePathname();
 
+  // useMockSession()의 getServerSnapshot은 항상 false를 반환하므로, 하드
+  // 네비게이션 직후 첫 커밋에서는 실제 localStorage 값과 무관하게
+  // isLoggedIn=false로 렌더된다. useSyncExternalStore가 실제 클라이언트
+  // 값으로 재동기화되기 전에 리다이렉트가 발동하지 않도록, 마운트 이후
+  // 한 틱 뒤로 판단을 미룬다.
+  const [hasMounted, setHasMounted] = useState(false);
+
   useEffect(() => {
-    if (!isLoggedIn) {
+    setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (hasMounted && !isLoggedIn) {
       router.replace("/login");
     }
-  }, [isLoggedIn, router]);
+  }, [hasMounted, isLoggedIn, router]);
 
-  if (!isLoggedIn) {
+  if (!hasMounted || !isLoggedIn) {
     return null;
   }
 
