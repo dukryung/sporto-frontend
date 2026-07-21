@@ -14,7 +14,10 @@ export async function Header() {
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
         <MobileNav sports={sports} />
 
-        <Link href="/" className="shrink-0 text-lg font-bold tracking-tight">
+        <Link
+          href="/"
+          className="shrink-0 bg-linear-to-r from-primary to-foreground bg-clip-text text-xl font-extrabold tracking-tighter text-transparent"
+        >
           SPORTO
         </Link>
 

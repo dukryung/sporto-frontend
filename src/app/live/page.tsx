@@ -17,7 +17,7 @@ export default async function LivePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="mb-6 flex items-center gap-2">
-        <h1 className="text-2xl font-bold tracking-tight">라이브</h1>
+        <h1 className="text-3xl font-extrabold tracking-tighter">라이브</h1>
         <Badge variant="secondary">{items.length}경기 진행중</Badge>
       </div>
       <OddsBoard

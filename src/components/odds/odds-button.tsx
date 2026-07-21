@@ -42,10 +42,10 @@ export function OddsButton({ match, market, selection, className }: OddsButtonPr
       aria-pressed={active}
       onClick={handleClick}
       className={cn(
-        "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-md border px-2 py-1.5 text-xs font-medium transition-colors",
+        "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-md border px-2 py-1.5 text-xs font-medium transition-all",
         active
-          ? "border-primary bg-primary text-primary-foreground"
-          : "border-border bg-muted/40 text-foreground hover:bg-muted",
+          ? "border-primary bg-primary text-primary-foreground shadow-[0_0_10px_color-mix(in_oklch,var(--primary),transparent_55%)]"
+          : "border-border bg-muted/40 text-foreground hover:border-primary/40 hover:bg-muted",
         className,
       )}
     >

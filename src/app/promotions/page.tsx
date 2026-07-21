@@ -13,7 +13,7 @@ export default async function PromotionsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold tracking-tight">프로모션</h1>
+      <h1 className="mb-6 text-3xl font-extrabold tracking-tighter">프로모션</h1>
 
       {promotions.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
