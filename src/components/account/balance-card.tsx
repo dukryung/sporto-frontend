@@ -18,10 +18,10 @@ export function BalanceCard({ user }: BalanceCardProps) {
     <Card>
       <CardHeader>
         <CardDescription className="flex items-center gap-1.5">
-          <Wallet className="size-3.5" />
+          <Wallet className="size-3.5 text-gold" />
           {user.username}님의 잔액
         </CardDescription>
-        <CardTitle className="text-3xl font-semibold tabular-nums">
+        <CardTitle className="text-3xl font-semibold text-gold tabular-nums">
           {user.balance.toLocaleString()}원
         </CardTitle>
       </CardHeader>
