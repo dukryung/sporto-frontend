@@ -93,7 +93,12 @@ function BetSlipBody({ onPlaced }: { onPlaced?: () => void }) {
         <p className="text-sm text-destructive">{result.message}</p>
       )}
 
-      <Button type="button" disabled={!canPlaceBet} onClick={handlePlaceBet}>
+      <Button
+        type="button"
+        disabled={!canPlaceBet}
+        onClick={handlePlaceBet}
+        className="transition-all hover:scale-[1.01] hover:shadow-[0_0_16px_color-mix(in_oklch,var(--primary),transparent_45%)]"
+      >
         {isPending ? "처리 중..." : "베팅하기"}
       </Button>
     </div>

@@ -31,9 +31,9 @@ export function SportTabs({ sports }: SportTabsProps) {
             key={link.href}
             href={link.href}
             className={cn(
-              "shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+              "shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold transition-colors",
               active
-                ? "bg-primary text-primary-foreground"
+                ? "bg-primary text-primary-foreground shadow-[0_0_10px_color-mix(in_oklch,var(--primary),transparent_60%)]"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

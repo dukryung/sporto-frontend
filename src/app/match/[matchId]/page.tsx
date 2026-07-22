@@ -50,7 +50,7 @@ export default async function MatchPage({ params }: MatchPageProps) {
       <Card className="mb-8">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Badge variant={match.status === "live" ? "default" : "secondary"}>
+            <Badge variant={match.status === "live" ? "live" : "secondary"}>
               {STATUS_LABEL[match.status]}
             </Badge>
             <span className="text-sm text-muted-foreground">{match.leagueName}</span>

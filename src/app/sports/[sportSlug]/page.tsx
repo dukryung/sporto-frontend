@@ -35,7 +35,7 @@ export default async function SportPage({ params }: SportPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold tracking-tight">{sport.name}</h1>
+      <h1 className="mb-6 text-3xl font-extrabold tracking-tighter">{sport.name}</h1>
       <OddsBoard sports={sports} items={items} emptyMessage="예정된 경기가 없습니다." />
     </div>
   );

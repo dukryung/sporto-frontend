@@ -30,7 +30,7 @@ export function MatchRow({ match, market }: MatchRowProps) {
         className="flex flex-1 items-center gap-3 rounded-md transition-colors hover:bg-muted/60"
       >
         <div className="flex w-16 shrink-0 flex-col items-start gap-1">
-          <Badge variant={match.status === "live" ? "default" : "secondary"}>
+          <Badge variant={match.status === "live" ? "live" : "secondary"}>
             {STATUS_LABEL[match.status]}
           </Badge>
         </div>

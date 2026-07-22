@@ -41,7 +41,7 @@ export default async function Home() {
       )}
 
       <div className="mb-6 flex items-center gap-2">
-        <h1 className="text-2xl font-bold tracking-tight">홈</h1>
+        <h1 className="text-3xl font-extrabold tracking-tighter">홈</h1>
         <Badge variant="secondary">{liveCount}경기 진행중</Badge>
       </div>
 
