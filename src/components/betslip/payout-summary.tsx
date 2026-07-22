@@ -30,7 +30,7 @@ export function PayoutSummary({ selections, stake }: PayoutSummaryProps) {
       </div>
       <div className="flex items-center justify-between border-t border-border pt-2">
         <span className="text-muted-foreground">예상 페이아웃</span>
-        <span className="text-base font-bold tabular-nums">
+        <span className="text-base font-bold text-gold tabular-nums">
           {potentialPayout.toLocaleString()}원
         </span>
       </div>

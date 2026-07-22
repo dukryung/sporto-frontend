@@ -8,9 +8,9 @@ const STATUS_LABEL: Record<BetStatus, string> = {
   lost: "패",
 };
 
-const STATUS_VARIANT: Record<BetStatus, "secondary" | "default" | "destructive"> = {
+const STATUS_VARIANT: Record<BetStatus, "secondary" | "gold" | "destructive"> = {
   pending: "secondary",
-  won: "default",
+  won: "gold",
   lost: "destructive",
 };
 

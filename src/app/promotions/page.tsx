@@ -1,4 +1,7 @@
+import { Sparkles } from "lucide-react";
+
 import { getPromotions } from "@/lib/data/promotions";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default async function PromotionsPage() {
@@ -18,8 +21,12 @@ export default async function PromotionsPage() {
       {promotions.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {promotions.map((promotion) => (
-            <Card key={promotion.id}>
+            <Card key={promotion.id} className="border-t-2 border-t-gold">
               <CardHeader>
+                <Badge variant="gold" className="w-fit">
+                  <Sparkles />
+                  이벤트
+                </Badge>
                 <CardTitle>{promotion.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
