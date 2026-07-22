@@ -35,3 +35,5 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --allowedTools "Bash(npm install),Bash(npm run build),Bash(npm run lint),Bash(npm run dev),Bash(npx tsc:*),Bash(npx next:*)"
